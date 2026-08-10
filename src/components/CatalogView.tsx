@@ -29,8 +29,12 @@ function CatalogView({
     <div className="catalog-view">
       <div className="catalog-header">
         <div>
-          <span className="catalog-eyebrow">{eyebrow}</span>
+          <span className="catalog-eyebrow">
+            {eyebrow}
+          </span>
+
           <h2>{title}</h2>
+
           <p>{description}</p>
         </div>
 
@@ -45,9 +49,9 @@ function CatalogView({
             key={item.id}
             type="button"
             className={`catalog-card ${
-  selectedId === item.id ? "selected" : ""
-}`}
-        onClick={() => onSelect?.(item.id)}
+              selectedId === item.id ? "selected" : ""
+            }`}
+            onClick={() => onSelect?.(item.id)}
           >
             <div className="catalog-card-top">
               <span className="catalog-card-type">
@@ -70,6 +74,3 @@ function CatalogView({
 }
 
 export default CatalogView;
-
-
-

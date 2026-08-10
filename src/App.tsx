@@ -4,6 +4,7 @@ import "./App.css";
 import IACanvas from "./components/canvas/IACanvas";
 import JourneyCanvas from "./components/canvas/JourneyCanvas";
 import CatalogView from "./components/CatalogView";
+import CatalogInspector from "./components/panels/CatalogInspector";
 
 import { modules } from "./data/modules/modules";
 import { roles } from "./data/roles/roles";
@@ -78,60 +79,93 @@ function App() {
 
 
   const renderView = () => {
-    switch (viewMode) {
-      case "architecture":
-        return <IACanvas />;
+  switch (viewMode) {
+    case "architecture":
+      return <IACanvas />;
 
-      case "journeys":
+    case "journeys":
       return (
         <JourneyCanvas
-          onNavigate={(view) => {
-            handleViewChange(view);
+          onNavigate={(view, id) => {
+            handleViewChange(view, id);
           }}
         />
       );
-case "screens":
-        return (
+
+    case "screens":
+      return (
+        <div className="catalog-workspace">
           <CatalogView
             eyebrow="SYSTEM INVENTORY"
             title="Screens"
             description="Screens and interface surfaces that make up the hospital product."
             items={screenItems}
-        selectedId={selectedCatalogId}
-        onSelect={setSelectedCatalogId}
+            selectedId={selectedCatalogId}
+            onSelect={setSelectedCatalogId}
           />
-        );
 
-      case "modules":
-        return (
+          <CatalogInspector
+            view="screens"
+            id={selectedCatalogId}
+            onClose={() => setSelectedCatalogId(null)}
+            onNavigate={(view, id) => {
+              handleViewChange(view, id);
+            }}
+          />
+        </div>
+      );
+
+    case "modules":
+      return (
+        <div className="catalog-workspace">
           <CatalogView
             eyebrow="SYSTEM INVENTORY"
             title="Modules"
             description="Major functional areas that organize the Hospital OS."
             items={moduleItems}
-        selectedId={selectedCatalogId}
-        onSelect={setSelectedCatalogId}
+            selectedId={selectedCatalogId}
+            onSelect={setSelectedCatalogId}
           />
-        );
 
-      case "roles":
-        return (
+          <CatalogInspector
+            view="modules"
+            id={selectedCatalogId}
+            onClose={() => setSelectedCatalogId(null)}
+            onNavigate={(view, id) => {
+              handleViewChange(view, id);
+            }}
+          />
+        </div>
+      );
+
+    case "roles":
+      return (
+        <div className="catalog-workspace">
           <CatalogView
             eyebrow="SYSTEM INVENTORY"
             title="Roles"
             description="People and operational roles that interact with the system."
             items={roleItems}
-        selectedId={selectedCatalogId}
-        onSelect={setSelectedCatalogId}
+            selectedId={selectedCatalogId}
+            onSelect={setSelectedCatalogId}
           />
-        );
 
-      default:
-        return null;
-    }
-  };
+          <CatalogInspector
+            view="roles"
+            id={selectedCatalogId}
+            onClose={() => setSelectedCatalogId(null)}
+            onNavigate={(view, id) => {
+              handleViewChange(view, id);
+            }}
+          />
+        </div>
+      );
 
-  const viewLabels: Record<ViewMode, string> = {
+    default:
+      return null;
+  }
+};
+const viewLabels: Record<ViewMode, string> = {
     architecture: "Information Architecture",
     journeys: "User Journeys",
     screens: "Screens",
@@ -256,6 +290,9 @@ case "screens":
 }
 
 export default App;
+
+
+
 
 
 
