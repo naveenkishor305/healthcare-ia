@@ -6,9 +6,9 @@ import JourneyCanvas from "./components/canvas/JourneyCanvas";
 import CatalogView from "./components/CatalogView";
 import CatalogInspector from "./components/panels/CatalogInspector";
 
-import { modules } from "./data/modules/modules";
-import { roles } from "./data/roles/roles";
-import { screens } from "./data/screens/screens";
+import { hospitalOSModel } from "./data/productModel";
+
+
 
 type ViewMode =
   | "architecture"
@@ -56,21 +56,21 @@ function App() {
   };
 
 
-  const screenItems = screens.map((screen) => ({
+  const screenItems = hospitalOSModel.screens.map((screen) => ({
     id: screen.id,
     name: screen.name,
     description: screen.description,
     meta: screen.status,
   }));
 
-  const moduleItems = modules.map((module) => ({
+  const moduleItems = hospitalOSModel.modules.map((module) => ({
     id: module.id,
     name: module.name,
     description: module.description,
     meta: "module",
   }));
 
-  const roleItems = roles.map((role) => ({
+  const roleItems = hospitalOSModel.roles.map((role) => ({
     id: role.id,
     name: role.name,
     description: role.description,
@@ -290,6 +290,8 @@ const viewLabels: Record<ViewMode, string> = {
 }
 
 export default App;
+
+
 
 
 

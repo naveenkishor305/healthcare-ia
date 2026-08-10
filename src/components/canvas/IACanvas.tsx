@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import {
   Background,
   Controls,
@@ -11,7 +11,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
-import { initialIA } from "../../data/ia/initialIA";
+import { hospitalOSModel } from "../../data/productModel";
 import type { IANode } from "../../types/ia";
 import IACustomNode from "../nodes/IACustomNode";
 import NodeInspector from "../panels/NodeInspector";
@@ -41,7 +41,7 @@ function IACanvas() {
         return;
       }
 
-      initialIA.nodes
+      hospitalOSModel.architecture.nodes
         .filter((node) => node.parentId === parentId)
         .forEach((child) => {
           visible.add(child.id);
@@ -62,7 +62,7 @@ function IACanvas() {
       return [];
     }
 
-    return initialIA.nodes
+    return hospitalOSModel.architecture.nodes
       .filter((node) => {
         return (
           node.label.toLowerCase().includes(query) ||
@@ -89,9 +89,9 @@ function IACanvas() {
   };
 
   const handleExpandAll = () => {
-    const expandableNodeIds = initialIA.nodes
+    const expandableNodeIds = hospitalOSModel.architecture.nodes
       .filter((node) =>
-        initialIA.nodes.some(
+        hospitalOSModel.architecture.nodes.some(
           (child) => child.parentId === node.id,
         ),
       )
@@ -121,7 +121,7 @@ function IACanvas() {
     while (currentParentId) {
       ancestors.add(currentParentId);
 
-      const parent = initialIA.nodes.find(
+      const parent = hospitalOSModel.architecture.nodes.find(
         (item) => item.id === currentParentId,
       );
 
@@ -154,7 +154,7 @@ function IACanvas() {
 
   const edges = useMemo<Edge[]>(
     () =>
-      initialIA.edges
+      hospitalOSModel.architecture.edges
         .filter(
           (edge) =>
             visibleNodeIds.has(edge.source) &&
@@ -170,10 +170,10 @@ function IACanvas() {
   );
 
   const nodes = useMemo<Node[]>(() => {
-    const rawNodes: Node[] = initialIA.nodes
+    const rawNodes: Node[] = hospitalOSModel.architecture.nodes
       .filter((node) => visibleNodeIds.has(node.id))
       .map((node) => {
-        const hasChildren = initialIA.nodes.some(
+        const hasChildren = hospitalOSModel.architecture.nodes.some(
           (child) => child.parentId === node.id,
         );
 
@@ -216,7 +216,7 @@ function IACanvas() {
   }, [nodes, reactFlowInstance]);
 
   const handleNodeClick: NodeMouseHandler = (_event, node) => {
-    const selected = initialIA.nodes.find(
+    const selected = hospitalOSModel.architecture.nodes.find(
       (item) => item.id === node.id,
     );
 
@@ -335,7 +335,7 @@ function IACanvas() {
 
       <NodeInspector
         node={selectedNode}
-        allNodes={initialIA.nodes}
+        allNodes={hospitalOSModel.architecture.nodes}
         onSelectNode={setSelectedNode}
         onClose={() => setSelectedNode(null)}
       />
@@ -344,3 +344,4 @@ function IACanvas() {
 }
 
 export default IACanvas;
+
