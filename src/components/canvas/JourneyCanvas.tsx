@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Background,
   Controls,
@@ -7,6 +7,7 @@ import {
   MarkerType,
   type Edge,
   type Node,
+  type NodeChange,
   type ReactFlowInstance,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
@@ -63,6 +64,9 @@ function JourneyCanvas() {
   const [reactFlowInstance, setReactFlowInstance] =
     useState<ReactFlowInstance | null>(null);
 
+  const [manualPositions, setManualPositions] =
+    useState<Record<string, { x: number; y: number }>>({});
+
   const selectedJourney =
     journeys.find(
       (journey) => journey.id === selectedJourneyId,
@@ -116,14 +120,56 @@ function JourneyCanvas() {
       type: "journeyNode",
     }));
 
-    return layoutJourneyNodes(rawNodes, edges);
-  }, [selectedJourney, edges]);
+    const laidOutNodes = layoutJourneyNodes(
+      rawNodes,
+      edges,
+    );
+
+    return laidOutNodes.map((node) => ({
+      ...node,
+      position:
+        manualPositions[node.id] ?? node.position,
+    }));
+  }, [selectedJourney, edges, manualPositions]);
 
   const fitJourneyView = useCallback(
     (instance: ReactFlowInstance, duration = 0) => {
       instance.fitView({
         ...journeyFitViewOptions,
         duration,
+      });
+    },
+    [],
+  );
+
+  const handleNodesChange = useCallback(
+    (changes: NodeChange[]) => {
+      const positionChanges = changes.filter(
+        (change) =>
+          change.type === "position" &&
+          change.position,
+      );
+
+      if (positionChanges.length === 0) {
+        return;
+      }
+
+      setManualPositions((current) => {
+        const next = { ...current };
+
+        positionChanges.forEach((change) => {
+          if (
+            change.type === "position" &&
+            change.position
+          ) {
+            next[change.id] = {
+              x: change.position.x,
+              y: change.position.y,
+            };
+          }
+        });
+
+        return next;
       });
     },
     [],
@@ -208,6 +254,7 @@ function JourneyCanvas() {
           <ReactFlow
             nodes={nodes}
             edges={edges}
+            onNodesChange={handleNodesChange}
             nodeTypes={nodeTypes}
             fitView
             fitViewOptions={journeyFitViewOptions}
@@ -232,4 +279,14 @@ function JourneyCanvas() {
 }
 
 export default JourneyCanvas;
+
+
+
+
+
+
+
+
+
+
 
