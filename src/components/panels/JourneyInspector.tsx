@@ -1,18 +1,28 @@
 ﻿import type { JourneyStep } from "../../types/journey";
 
+type JourneyNavigationView =
+  | "roles"
+  | "modules"
+  | "screens";
+
 interface JourneyInspectorProps {
   step: JourneyStep | null;
   onClose?: () => void;
+  onNavigate?: (
+    view: JourneyNavigationView,
+    id: string,
+  ) => void;
 }
 
 function JourneyInspector({
   step,
   onClose,
+  onNavigate,
 }: JourneyInspectorProps) {
   if (!step) {
     return (
-      <aside className="node-inspector">
-        <div className="inspector-empty">
+      <aside className="node-inspector inspector-empty">
+        <div className="inspector-empty-content">
           <div className="inspector-empty-icon">
             UJ
           </div>
@@ -32,7 +42,7 @@ function JourneyInspector({
     <aside className="node-inspector">
       <div className="inspector-header">
         <div>
-          <span className="inspector-type">
+          <span className="inspector-eyebrow">
             {step.type}
           </span>
 
@@ -41,6 +51,7 @@ function JourneyInspector({
 
         {onClose && (
           <button
+            type="button"
             className="inspector-close"
             onClick={onClose}
             aria-label="Close inspector"
@@ -78,9 +89,21 @@ function JourneyInspector({
             ROLE
           </span>
 
-          <div className="inspector-value">
-            {step.roleId}
-          </div>
+          {onNavigate ? (
+            <button
+              type="button"
+              className="inspector-link"
+              onClick={() =>
+                onNavigate("roles", step.roleId!)
+              }
+            >
+              {step.roleId}
+            </button>
+          ) : (
+            <div className="inspector-value">
+              {step.roleId}
+            </div>
+          )}
         </div>
       )}
 
@@ -90,9 +113,21 @@ function JourneyInspector({
             MODULE
           </span>
 
-          <div className="inspector-value">
-            {step.moduleId}
-          </div>
+          {onNavigate ? (
+            <button
+              type="button"
+              className="inspector-link"
+              onClick={() =>
+                onNavigate("modules", step.moduleId!)
+              }
+            >
+              {step.moduleId}
+            </button>
+          ) : (
+            <div className="inspector-value">
+              {step.moduleId}
+            </div>
+          )}
         </div>
       )}
 
@@ -102,9 +137,21 @@ function JourneyInspector({
             SCREEN
           </span>
 
-          <div className="inspector-value">
-            {step.screenId}
-          </div>
+          {onNavigate ? (
+            <button
+              type="button"
+              className="inspector-link"
+              onClick={() =>
+                onNavigate("screens", step.screenId!)
+              }
+            >
+              {step.screenId}
+            </button>
+          ) : (
+            <div className="inspector-value">
+              {step.screenId}
+            </div>
+          )}
         </div>
       )}
 

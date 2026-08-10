@@ -26,6 +26,13 @@ const nodeTypes = {
   journeyNode: JourneyCustomNode,
 };
 
+interface JourneyCanvasProps {
+  onNavigate?: (
+    view: "roles" | "modules" | "screens",
+    id: string,
+  ) => void;
+}
+
 const journeyFitViewOptions = {
   padding: 0.1,
   minZoom: 0.7,
@@ -53,7 +60,9 @@ function getDecisionSourceHandle(
   return "source-bottom";
 }
 
-function JourneyCanvas() {
+function JourneyCanvas({
+  onNavigate,
+}: JourneyCanvasProps) {
   const [selectedJourneyId, setSelectedJourneyId] = useState(
     patientRegistrationJourney.id,
   );
@@ -297,12 +306,14 @@ function JourneyCanvas() {
       <JourneyInspector
         step={selectedStep}
         onClose={() => setSelectedStep(null)}
+        onNavigate={onNavigate}
       />
     </div>
   );
 }
 
 export default JourneyCanvas;
+
 
 
 
