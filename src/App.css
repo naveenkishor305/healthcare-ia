@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   font-family:
     Inter,
     ui-sans-serif,
@@ -907,19 +907,32 @@ button {
 .journey-node {
   position: relative;
   box-sizing: border-box;
-  width: 250px;
-  min-width: 250px;
-  max-width: 250px;
-  padding: 12px 15px;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+
+  padding: 14px 16px;
+
   border: 1px solid #d9dde3;
-  border-radius: 8px;
+  border-radius: 9px;
+
   background: #ffffff;
   color: #171717;
+
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
   overflow: visible;
+
+  cursor: grab;
+
+  user-select: none;
+
   overflow-wrap: anywhere;
   word-break: break-word;
-  cursor: pointer;
+}
+
+.journey-node:active {
+  cursor: grabbing;
 }
 
 .journey-node:hover {
@@ -927,24 +940,33 @@ button {
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
 }
 
+/* --------------------------------
+   Normal node content
+-------------------------------- */
+
 .journey-node-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+
   width: 100%;
   min-width: 0;
-  margin-bottom: 7px;
+
+  margin-bottom: 6px;
 }
 
 .journey-node-type {
   display: block;
-  max-width: 100%;
+
   color: #737373;
+
   font-size: 9px;
   font-weight: 700;
   line-height: 1.2;
+
   letter-spacing: 0.1em;
   text-transform: uppercase;
+
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -952,11 +974,15 @@ button {
 .journey-node-title {
   width: 100%;
   min-width: 0;
-  margin-bottom: 6px;
+
+  margin: 0 0 7px;
+
   color: #111827;
+
   font-size: 13px;
   font-weight: 650;
   line-height: 1.3;
+
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -964,10 +990,14 @@ button {
 .journey-node-description {
   width: 100%;
   min-width: 0;
-  margin-bottom: 8px;
+
+  margin: 0 0 9px;
+
   color: #6b7280;
+
   font-size: 10px;
   line-height: 1.45;
+
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -975,39 +1005,130 @@ button {
 .journey-node-meta-list {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+
   width: 100%;
   min-width: 0;
+
+  gap: 3px;
 }
 
 .journey-node-meta {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 4px;
+
   width: 100%;
   min-width: 0;
+
+  column-gap: 5px;
+
   color: #6b7280;
+
   font-size: 9px;
   line-height: 1.4;
+
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .journey-node-meta span {
   min-width: 0;
+
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
+/* --------------------------------
+   Start / End terminal nodes
+-------------------------------- */
+
 .journey-node-start,
 .journey-node-end {
-  width: 260px;
-  min-width: 260px;
-  max-width: 260px;
-  padding: 13px 22px;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+
+  min-height: 110px;
+
+  padding: 18px 24px;
+
   border-radius: 999px;
+
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journey-terminal-content {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
   text-align: center;
 }
+
+.journey-node-start .journey-node-header,
+.journey-node-end .journey-node-header {
+  justify-content: center;
+
+  margin-bottom: 5px;
+}
+
+.journey-node-start .journey-node-title,
+.journey-node-end .journey-node-title {
+  width: 100%;
+
+  margin-bottom: 6px;
+
+  text-align: center;
+
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.journey-node-start .journey-node-description,
+.journey-node-end .journey-node-description {
+  max-width: 190px;
+
+  margin-bottom: 8px;
+
+  text-align: center;
+
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.journey-node-start .journey-node-meta-list,
+.journey-node-end .journey-node-meta-list {
+  width: auto;
+
+  align-items: center;
+
+  gap: 2px;
+}
+
+.journey-node-start .journey-node-meta,
+.journey-node-end .journey-node-meta {
+  display: flex;
+
+  width: auto;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  text-align: center;
+}
+
+/* --------------------------------
+   Action / Screen
+-------------------------------- */
 
 .journey-node-action {
   border-left: 3px solid #6b7280;
@@ -1017,21 +1138,32 @@ button {
   border-left: 3px solid #374151;
 }
 
+/* --------------------------------
+   Decision node
+-------------------------------- */
+
 .journey-node-decision {
-  width: 190px;
-  height: 158px;
-  min-width: 190px;
-  max-width: 190px;
-  min-height: 158px;
-  max-height: 158px;
+  width: 176px;
+  min-width: 176px;
+  max-width: 176px;
+
+  height: 148px;
+  min-height: 148px;
+  max-height: 148px;
+
   padding: 0;
+
   border: 0;
+
   background: transparent;
+
   box-shadow: none;
-  overflow: visible;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  overflow: visible;
 }
 
 .journey-node-decision:hover {
@@ -1041,53 +1173,80 @@ button {
 
 .journey-decision-shape {
   position: absolute;
+
   left: 50%;
   top: 50%;
-  width: 132px;
-  height: 132px;
-  transform: translate(-50%, -50%) rotate(45deg);
+
+  width: 112px;
+  height: 112px;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(45deg);
+
   border: 1px solid #d9dde3;
   border-radius: 10px;
+
   background: #ffffff;
+
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
   z-index: 0;
 }
 
 .journey-node-decision:hover .journey-decision-shape {
   border-color: #b9bec7;
+
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
 }
 
 .journey-decision-content {
   position: relative;
+
   z-index: 1;
-  width: 106px;
+
+  width: 104px;
   min-width: 0;
-  text-align: center;
+
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
+
+  text-align: center;
+
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .journey-node-decision .journey-node-type {
   margin-bottom: 5px;
+
   font-size: 8px;
 }
 
 .journey-node-decision .journey-node-title {
   margin: 0;
+
+  text-align: center;
+
   font-size: 12px;
   line-height: 1.25;
 }
 
+/* --------------------------------
+   Handles
+-------------------------------- */
+
 .journey-node-handle {
   width: 7px;
   height: 7px;
+
   border: 1px solid #ffffff;
+
   background: #85857f;
+
   z-index: 20;
 }
 
@@ -1099,6 +1258,10 @@ button {
   right: 17px;
 }
 
+/* --------------------------------
+   Responsive
+-------------------------------- */
+
 @media (max-width: 980px) {
   .journey-workspace > .node-inspector {
     width: 260px;
@@ -1109,4 +1272,12 @@ button {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+.journey-node-end .journey-node-target-left {
+  left: 10px;
+}
+
+.journey-node-end .journey-node-target-right {
+  right: 10px;
 }

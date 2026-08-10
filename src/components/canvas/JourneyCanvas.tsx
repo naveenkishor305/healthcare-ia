@@ -88,13 +88,37 @@ function JourneyCanvas() {
                 )
               : "source-bottom";
 
+          const targetStep = selectedJourney.steps.find(
+            (candidate) => candidate.id === nextStepId,
+          );
+
+          const incomingSteps = selectedJourney.steps.filter(
+            (candidate) =>
+              (candidate.nextStepIds ?? []).includes(nextStepId),
+          );
+
+          const incomingIndex = incomingSteps.findIndex(
+            (candidate) => candidate.id === step.id,
+          );
+
+          const targetHandle =
+            targetStep?.type === "end" &&
+            incomingSteps.length > 1
+              ? incomingIndex === 0
+                ? "target-left"
+                : "target-right"
+              : "target-top";
           return {
             id: `${step.id}-${nextStepId}`,
             source: step.id,
             target: nextStepId,
             sourceHandle,
-            targetHandle: "target-top",
+            targetHandle,
             type: "smoothstep",
+            pathOptions: {
+              offset: 24,
+              stepPosition: 0.5,
+            },
             markerEnd: {
               type: MarkerType.ArrowClosed,
             },
@@ -279,6 +303,8 @@ function JourneyCanvas() {
 }
 
 export default JourneyCanvas;
+
+
 
 
 
