@@ -12,15 +12,13 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
-import { patientRegistrationJourney } from "../../data/journeys/patientRegistration";
+import { hospitalOSModel } from "../../data/productModel";
 import type { JourneyStep, UserJourney } from "../../types/journey";
 import { layoutJourneyNodes } from "../../utils/layoutJourney";
 import JourneyCustomNode from "../nodes/JourneyCustomNode";
 import JourneyInspector from "../panels/JourneyInspector";
 
-const journeys: UserJourney[] = [
-  patientRegistrationJourney,
-];
+const journeys: UserJourney[] = hospitalOSModel.journeys;
 
 const nodeTypes = {
   journeyNode: JourneyCustomNode,
@@ -64,7 +62,7 @@ function JourneyCanvas({
   onNavigate,
 }: JourneyCanvasProps) {
   const [selectedJourneyId, setSelectedJourneyId] = useState(
-    patientRegistrationJourney.id,
+    hospitalOSModel.journeys[0]?.id ?? "",
   );
 
   const [selectedStep, setSelectedStep] =
@@ -79,7 +77,7 @@ function JourneyCanvas({
   const selectedJourney =
     journeys.find(
       (journey) => journey.id === selectedJourneyId,
-    ) ?? patientRegistrationJourney;
+    ) ?? hospitalOSModel.journeys[0];
 
   const handleSelectStep = (step: JourneyStep) => {
     setSelectedStep(step);
@@ -313,6 +311,7 @@ function JourneyCanvas({
 }
 
 export default JourneyCanvas;
+
 
 
 

@@ -3,6 +3,7 @@ import {
   getModule,
   getRole,
   getScreen,
+  getJourney,
   getJourneysForModule,
   getJourneysForRole,
   getJourneysForScreen,
@@ -13,7 +14,7 @@ import {
 
 import type { ProductSelection } from "../../types/selection";
 
-type CatalogView = "screens" | "modules" | "roles";
+type CatalogView = "screens" | "modules" | "roles" | "journeys";
 
 interface CatalogInspectorProps {
   selection: ProductSelection | null;
@@ -27,12 +28,14 @@ function CatalogInspector({
   onNavigate,
 }: CatalogInspectorProps) {
   const view = selection?.type === "screen"
-    ? "screens"
-    : selection?.type === "module"
-    ? "modules"
-    : selection?.type === "role"
-    ? "roles"
-    : null;
+? "screens"
+: selection?.type === "module"
+? "modules"
+: selection?.type === "role"
+? "roles"
+: selection?.type === "journey"
+? "journeys"
+: null;
 
   const id = selection?.id ?? null;
   if (!id) {
@@ -74,10 +77,12 @@ function CatalogInspector({
         onNavigate?.({
           type:
             targetView === "screens"
-              ? "screen"
-              : targetView === "modules"
-              ? "module"
-              : "role",
+? "screen"
+: targetView === "modules"
+? "module"
+: targetView === "roles"
+? "role"
+: "journey",
           id: targetId,
         })
       }
@@ -92,7 +97,121 @@ function CatalogInspector({
     </button>
   );
 
-  if (view === "modules") {
+  if (view === "journeys") {
+const journey = getJourney(id);
+
+if (!journey) {
+return null;
+}
+
+const moduleIds: string[] = Array.from(
+new Set(
+journey.steps
+.map((step) => step.moduleId)
+.filter(
+(moduleId): moduleId is string =>
+Boolean(moduleId),
+),
+),
+);
+
+const screenIds: string[] = Array.from(
+new Set(
+journey.steps
+.map((step) => step.screenId)
+.filter(
+(screenId): screenId is string =>
+Boolean(screenId),
+),
+),
+);
+
+const relatedModules = moduleIds
+.map((moduleId) => getModule(moduleId))
+.filter(Boolean);
+
+const relatedScreens = screenIds
+.map((screenId) => getScreen(screenId))
+.filter(Boolean);
+
+return (
+<aside className="node-inspector catalog-inspector">
+<InspectorHeader
+type="JOURNEY"
+title={journey.name}
+onClose={onClose}
+/>
+
+<InspectorDescription
+description={journey.description}
+/>
+
+<InspectorSection label="JOURNEY ID">
+<code className="inspector-code">
+{journey.id}
+</code>
+</InspectorSection>
+
+<InspectorSection label="ROLE">
+{renderRelatedButton(
+"roles",
+journey.roleId,
+journey.roleId,
+"ROLE",
+)}
+</InspectorSection>
+
+<InspectorSection label="MODULES">
+{relatedModules.length > 0 ? (
+<div className="inspector-children">
+{relatedModules.map((module) =>
+module
+? renderRelatedButton(
+"modules",
+module.id,
+module.name,
+"MODULE",
+)
+: null,
+)}
+</div>
+) : (
+<div className="inspector-value">
+No modules linked
+</div>
+)}
+</InspectorSection>
+
+<InspectorSection label="SCREENS">
+{relatedScreens.length > 0 ? (
+<div className="inspector-children">
+{relatedScreens.map((screen) =>
+screen
+? renderRelatedButton(
+"screens",
+screen.id,
+screen.name,
+"SCREEN",
+)
+: null,
+)}
+</div>
+) : (
+<div className="inspector-value">
+No screens linked
+</div>
+)}
+</InspectorSection>
+
+<InspectorSection label="STEPS">
+<div className="inspector-value">
+{journey.steps.length} steps
+</div>
+</InspectorSection>
+</aside>
+);
+}
+if (view === "modules") {
     const module = getModuleById(id);
 
     if (!module) {
@@ -440,6 +559,17 @@ function EmptyRelationship({
 }
 
 export default CatalogInspector;
+
+
+
+
+
+
+
+
+
+
+
 
 
 
