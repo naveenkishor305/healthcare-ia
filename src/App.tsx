@@ -7,6 +7,7 @@ import CatalogView from "./components/CatalogView";
 import CatalogInspector from "./components/panels/CatalogInspector";
 
 import { hospitalOSModel } from "./data/productModel";
+import type { ProductSelection } from "./types/selection";
 
 
 
@@ -41,19 +42,37 @@ function getInitialView(): ViewMode {
 }
 
 function App() {
-  const [selectedCatalogId, setSelectedCatalogId] =
-    useState<string | null>(null);
+  const [selection, setSelection] =
+useState<ProductSelection | null>(null);
   const [viewMode, setViewMode] =
     useState<ViewMode>(getInitialView);
 
   const handleViewChange = (
-    view: ViewMode,
-    id?: string,
-  ) => {
-    setViewMode(view);
-    setSelectedCatalogId(id ?? null);
-    localStorage.setItem(VIEW_STORAGE_KEY, view);
-  };
+  view: ViewMode,
+  id?: string,
+) => {
+  setViewMode(view);
+
+  if (
+    id &&
+    (view === "screens" ||
+      view === "modules" ||
+      view === "roles")
+  ) {
+    setSelection({
+      type: view === "screens"
+        ? "screen"
+        : view === "modules"
+        ? "module"
+        : "role",
+      id,
+    });
+  } else {
+    setSelection(null);
+  }
+
+  localStorage.setItem(VIEW_STORAGE_KEY, view);
+};
 
 
   const screenItems = hospitalOSModel.screens.map((screen) => ({
@@ -100,14 +119,14 @@ function App() {
             title="Screens"
             description="Screens and interface surfaces that make up the hospital product."
             items={screenItems}
-            selectedId={selectedCatalogId}
-            onSelect={setSelectedCatalogId}
+            selectedId={selection?.id}
+            onSelect={(id) => setSelection({ type: "screen", id })}
           />
 
           <CatalogInspector
             view="screens"
-            id={selectedCatalogId}
-            onClose={() => setSelectedCatalogId(null)}
+            id={selection?.id ?? null}
+            onClose={() => setSelection(null)}
             onNavigate={(view, id) => {
               handleViewChange(view, id);
             }}
@@ -123,14 +142,14 @@ function App() {
             title="Modules"
             description="Major functional areas that organize the Hospital OS."
             items={moduleItems}
-            selectedId={selectedCatalogId}
-            onSelect={setSelectedCatalogId}
+            selectedId={selection?.id}
+            onSelect={(id) => setSelection({ type: "module", id })}
           />
 
           <CatalogInspector
             view="modules"
-            id={selectedCatalogId}
-            onClose={() => setSelectedCatalogId(null)}
+            id={selection?.id ?? null}
+            onClose={() => setSelection(null)}
             onNavigate={(view, id) => {
               handleViewChange(view, id);
             }}
@@ -146,14 +165,14 @@ function App() {
             title="Roles"
             description="People and operational roles that interact with the system."
             items={roleItems}
-            selectedId={selectedCatalogId}
-            onSelect={setSelectedCatalogId}
+            selectedId={selection?.id}
+            onSelect={(id) => setSelection({ type: "role", id })}
           />
 
           <CatalogInspector
             view="roles"
-            id={selectedCatalogId}
-            onClose={() => setSelectedCatalogId(null)}
+            id={selection?.id ?? null}
+            onClose={() => setSelection(null)}
             onNavigate={(view, id) => {
               handleViewChange(view, id);
             }}
@@ -290,6 +309,13 @@ const viewLabels: Record<ViewMode, string> = {
 }
 
 export default App;
+
+
+
+
+
+
+
 
 
 
