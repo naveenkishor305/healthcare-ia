@@ -106,8 +106,8 @@ useState<ProductSelection | null>(null);
       return (
         <JourneyCanvas
           onNavigate={(view, id) => {
-            handleViewChange(view, id);
-          }}
+        handleViewChange(view, id);
+      }}
         />
       );
 
@@ -124,12 +124,19 @@ useState<ProductSelection | null>(null);
           />
 
           <CatalogInspector
-            view="screens"
-            id={selection?.id ?? null}
+        selection={selection}
             onClose={() => setSelection(null)}
-            onNavigate={(view, id) => {
-              handleViewChange(view, id);
-            }}
+            onNavigate={(nextSelection) => {
+          setSelection(nextSelection);
+          handleViewChange(
+            nextSelection.type === "screen"
+              ? "screens"
+              : nextSelection.type === "module"
+              ? "modules"
+              : "roles",
+            nextSelection.id,
+          );
+        }}
           />
         </div>
       );
@@ -147,12 +154,19 @@ useState<ProductSelection | null>(null);
           />
 
           <CatalogInspector
-            view="modules"
-            id={selection?.id ?? null}
+        selection={selection}
             onClose={() => setSelection(null)}
-            onNavigate={(view, id) => {
-              handleViewChange(view, id);
-            }}
+            onNavigate={(nextSelection) => {
+          setSelection(nextSelection);
+          handleViewChange(
+            nextSelection.type === "screen"
+              ? "screens"
+              : nextSelection.type === "module"
+              ? "modules"
+              : "roles",
+            nextSelection.id,
+          );
+        }}
           />
         </div>
       );
@@ -170,12 +184,19 @@ useState<ProductSelection | null>(null);
           />
 
           <CatalogInspector
-            view="roles"
-            id={selection?.id ?? null}
+        selection={selection}
             onClose={() => setSelection(null)}
-            onNavigate={(view, id) => {
-              handleViewChange(view, id);
-            }}
+            onNavigate={(nextSelection) => {
+          setSelection(nextSelection);
+          handleViewChange(
+            nextSelection.type === "screen"
+              ? "screens"
+              : nextSelection.type === "module"
+              ? "modules"
+              : "roles",
+            nextSelection.id,
+          );
+        }}
           />
         </div>
       );
@@ -309,6 +330,13 @@ const viewLabels: Record<ViewMode, string> = {
 }
 
 export default App;
+
+
+
+
+
+
+
 
 
 

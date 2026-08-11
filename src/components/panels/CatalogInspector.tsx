@@ -11,21 +11,30 @@ import {
   getScreensForRole,
 } from "../../data/queries";
 
+import type { ProductSelection } from "../../types/selection";
+
 type CatalogView = "screens" | "modules" | "roles";
 
 interface CatalogInspectorProps {
-  view: CatalogView;
-  id: string | null;
+  selection: ProductSelection | null;
   onClose?: () => void;
-  onNavigate?: (view: CatalogView, id: string) => void;
+  onNavigate?: (selection: ProductSelection) => void;
 }
 
 function CatalogInspector({
-  view,
-  id,
+  selection,
   onClose,
   onNavigate,
 }: CatalogInspectorProps) {
+  const view = selection?.type === "screen"
+    ? "screens"
+    : selection?.type === "module"
+    ? "modules"
+    : selection?.type === "role"
+    ? "roles"
+    : null;
+
+  const id = selection?.id ?? null;
   if (!id) {
     return (
       <aside className="node-inspector catalog-inspector">
@@ -61,7 +70,17 @@ function CatalogInspector({
       key={targetId}
       type="button"
       className="inspector-child"
-      onClick={() => onNavigate?.(targetView, targetId)}
+      onClick={() =>
+        onNavigate?.({
+          type:
+            targetView === "screens"
+              ? "screen"
+              : targetView === "modules"
+              ? "module"
+              : "role",
+          id: targetId,
+        })
+      }
     >
       <span className="inspector-child-type">
         {type}
@@ -271,7 +290,7 @@ function CatalogInspector({
             type="button"
             className="inspector-child"
             onClick={() =>
-              onNavigate?.("modules", screen.moduleId!)
+              onNavigate?.({ type: "module", id: screen.moduleId! })
             }
           >
             <span className="inspector-child-type">
@@ -421,6 +440,13 @@ function EmptyRelationship({
 }
 
 export default CatalogInspector;
+
+
+
+
+
+
+
 
 
 
