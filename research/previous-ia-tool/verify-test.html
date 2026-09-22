@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Position Persistence Test</title>
+</head>
+<body>
+    <h1>Testing Position Persistence</h1>
+    <iframe id="app" src="http://localhost:5173" width="100%" height="600px"></iframe>
+    
+    <h2>Instructions:</h2>
+    <ol>
+        <li>Wait for the app to load in the iframe</li>
+        <li>Drag a node (the boxes in the canvas) to a new position</li>
+        <li>Refresh the page (F5)</li>
+        <li>The node should remain in the position you dragged it to</li>
+    </ol>
+    
+    <h2>Technical Details:</h2>
+    <ul>
+        <li>Positions are saved to localStorage with key: "ia-node-positions"</li>
+        <li>Format: { "nodeId": { "x": number, "y": number }, ... }</li>
+        <li>Updated whenever a node is dragged (onNodesChange handler)</li>
+        <li>Positions are restored when the component mounts</li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,163 @@
+import { useState } from "react";
+import {
+  FlaskConical,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Pill,
+  ReceiptText,
+  Repeat,
+  ShieldCheck,
+  Stethoscope,
+  Users,
+  X,
+} from "lucide-react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { ROLE_DEFS, hasPermission, type Permission, type RoleId } from "../data/roles";
+import { useSession } from "../state/SessionContext";
+
+interface NavItem {
+  to: string;
+  label: string;
+  icon: typeof Users;
+  permission?: Permission;
+  end?: boolean;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { to: "/app", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/app/patients", label: "Patients", icon: Users, permission: "patients.view" },
+  { to: "/app/clinical", label: "Clinical", icon: Stethoscope, permission: "clinical.view" },
+  { to: "/app/diagnostics", label: "Diagnostics", icon: FlaskConical, permission: "diagnostics.view" },
+  { to: "/app/pharmacy", label: "Pharmacy", icon: Pill, permission: "pharmacy.view" },
+  { to: "/app/billing", label: "Billing", icon: ReceiptText, permission: "billing.view" },
+  { to: "/app/settings", label: "Administration", icon: ShieldCheck, permission: "system.settings" },
+];
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const { role, signOut, switchRole } = useSession();
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
+
+  const activeRole: RoleId = role ?? "receptionist";
+  const roleDef = ROLE_DEFS[activeRole];
+  const visibleNav = NAV_ITEMS.filter(
+    (item) => !item.permission || hasPermission(activeRole, item.permission),
+  );
+
+  function handleSignOut() {
+    signOut();
+    navigate("/login", { replace: true });
+  }
+
+  function handleSwitchRole(next: RoleId) {
+    switchRole(next);
+    setSwitcherOpen(false);
+    navigate("/app");
+  }
+
+  return (
+    <div className="app-shell">
+      <header className="app-topbar">
+        <button
+          type="button"
+          className="spine-icon-button topbar-menu-toggle"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
+
+        <Link to="/app" className="app-brand">
+          <strong>Hospital OS</strong>
+          <span>Spine</span>
+        </Link>
+
+        <div className="ml-auto flex items-center gap-2">
+          <span
+            className="spine-badge"
+            data-tone="information"
+            title="Prototype build running on local demo data"
+          >
+            Prototype
+          </span>
+          <span className="hidden text-xs text-[color:var(--ink-tertiary)] sm:inline">
+            {roleDef.designation}
+          </span>
+        </div>
+      </header>
+
+      <div className="app-body">
+        <nav
+          className={`app-sidebar${menuOpen ? " max-md:flex! max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:top-[57px] max-md:z-50 max-md:shadow-2xl" : ""}`}
+          aria-label="Primary"
+        >
+          <p className="app-sidebar-group">Workspace</p>
+          {visibleNav.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className="spine-nav-item"
+              onClick={() => setMenuOpen(false)}
+            >
+              <item.icon size={16} aria-hidden="true" />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+
+          <div className="mt-auto pt-6 border-t border-[color:var(--border-subtle)] mt-6">
+            <p className="px-2.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-[color:var(--ink-tertiary)]">
+              Signed in as
+            </p>
+            <div className="rounded-lg bg-[color:var(--surface-subtle)] p-3">
+              <p className="text-sm font-semibold text-[color:var(--ink-primary)]">{roleDef.name}</p>
+              <p className="text-xs text-[color:var(--ink-tertiary)]">{roleDef.designation}</p>
+
+              {switcherOpen && (
+                <div className="mt-2 flex flex-col gap-0.5" role="menu" aria-label="Switch role">
+                  {(Object.keys(ROLE_DEFS) as RoleId[])
+                    .filter((r) => r !== activeRole)
+                    .map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        role="menuitem"
+                        className="rounded-md px-2 py-1.5 text-left text-xs font-medium text-[color:var(--action)] hover:bg-[color:var(--surface)]"
+                        onClick={() => handleSwitchRole(r)}
+                      >
+                        Switch to {ROLE_DEFS[r].name}
+                      </button>
+                    ))}
+                </div>
+              )}
+
+              <div className="mt-2 flex items-center gap-1">
+                <button
+                  type="button"
+                  aria-expanded={switcherOpen}
+                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-[color:var(--ink-secondary)] hover:text-[color:var(--ink-primary)]"
+                  onClick={() => setSwitcherOpen((v) => !v)}
+                >
+                  <Repeat size={12} aria-hidden="true" /> Switch role
+                </button>
+                <span aria-hidden="true" className="text-[color:var(--border-default)]">|</span>
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-[color:var(--error)] hover:bg-[color:var(--error-surface)]"
+                  onClick={handleSignOut}
+                >
+                  <LogOut size={12} aria-hidden="true" /> Sign out
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main className="app-main">{children}</main>
+      </div>
+    </div>
+  );
+}

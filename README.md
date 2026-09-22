@@ -1,75 +1,86 @@
-# React + TypeScript + Vite
+# Hospital OS — Frontend MVP Prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A working frontend prototype of **Hospital OS**, the clinical-operations
+platform that connects registration, consultation, diagnostics, medication
+and billing around a single patient context.
 
-Currently, two official plugins are available:
+Built with React 19 + Vite + TypeScript. Visual language and components come
+from the [Spine Design System](https://github.com/naveenkishor305/spine-design-system)
+(vendored under `src/design-system`, MIT).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> Prototype scope: role-based sign-in, role-aware workspaces, the Patient
+> Management module, the Clinical module (vitals, orders & results,
+> prescriptions, diagnoses) and the Diagnostics department workspace on
+> local mock data. No backend, no real authentication, not production
+> medical software.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # typecheck + production build
+npm run lint     # eslint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## End-to-end flow
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Open app → select role → enter Hospital OS → open Patients → search /
+filter / sort / paginate → register patient → open profile → edit contact or
+medical info → add clinical note → return to list.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Roles
+
+| Role | Permissions |
+| --- | --- |
+| Administrator | View + register patients, edit demographics, clinical oversight (read), system settings |
+| Doctor | Full clinical: vitals, diagnoses, diagnostic orders & results, prescriptions, critical-result acknowledgment |
+| Nurse | Vitals, clinical view, critical-result acknowledgment, patient medical info & notes |
+| Diagnostics Staff | Lab & imaging queue: accept orders, process, record & verify results |
+| Pharmacist | Dispensing queue: verify prescriptions, review allergy overrides, dispense |
+| Billing Staff | Invoices, patient payments, insurance claims & decisions, AR aging |
+| Receptionist | View + register patients, edit demographics (no clinical access) |
+| Other Clinical Staff | Read-only patient + clinical access |
+
+The model is grounded in the research role registry (`research/`): roles are
+permission roles, switching is supported from the sidebar without re-login,
+and new roles are added by extending `src/data/roles.ts` only.
+
+## Project structure
 
 ```
+src/
+  app/            App composition and routes
+  components/     App-level shared components (dialogs, link buttons)
+  design-system/  Vendored Spine UI primitives + tokens (MIT)
+  layouts/        Application shell (topbar, sidebar, session footer)
+  modules/        Feature modules
+    auth/           Role-selection login
+    dashboard/      Overview workspace
+    patients/       List · Registration with duplicate detection (WF-28) ·
+                    Archive/restore lifecycle · Profile (tabs) · Print summary
+    clinical/       Worklist · Clinical record (vitals, orders & results,
+                    prescriptions with allergy checking, diagnoses)
+    diagnostics/    Lab & imaging queue: accept → process → verify results
+    pharmacy/       Dispensing queue: verify prescriptions, allergy-override
+                    review, dispense with audit trail
+    billing/        Invoices & revenue cycle: payments, plans, adjustments,
+                    insurance claims, AR aging, revenue analytics,
+                    printable patient statements
+    admin/          Staff directory, RBAC matrix, quality & compliance,
+                    unified audit log, system controls
+  data/           Mock data + role definitions
+  state/          Session, patients store, toasts (React context)
+  styles/         App layer extending Spine tokens
+  types/          Domain types (Patient, …)
+  utils/          Formatting + validation helpers
+research/         Preserved IA tool + product research from earlier phases
+```
+
+Patients persist in `localStorage`; sessions in `sessionStorage`.
+Administrators can reset demo data under **System settings**.
+
+## Deferred to later phases
+
+Appointments & scheduling, clinical records/orders, diagnostics, pharmacy,
+billing, staff administration, real auth/APIs/integrations.
