@@ -13,13 +13,9 @@ import { DiagnosticsWorklistPage } from "../modules/diagnostics/DiagnosticsWorkl
 import { PharmacyWorklistPage } from "../modules/pharmacy/PharmacyWorklistPage";
 import { BillingWorklistPage } from "../modules/billing/BillingWorklistPage";
 import { LegacyIAPage } from "../modules/legacy/LegacyIAPage";
+import { IntroPage } from "../modules/intro/IntroPage";
+import { ResearchPage } from "../modules/research/ResearchPage";
 import { useSession } from "../state/SessionContext";
-
-/** Sends visitors to the workspace or the role-selection login. */
-function RootRedirect() {
-  const { isAuthenticated } = useSession();
-  return <Navigate to={isAuthenticated ? "/app" : "/login"} replace />;
-}
 
 /** Redirects unauthenticated users to the role-selection login. */
 function RequireSession({ children }: { children: ReactNode }) {
@@ -38,7 +34,8 @@ function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<RootRedirect />} />
+      <Route path="/" element={<IntroPage />} />
+      <Route path="/research" element={<ResearchPage />} />
       <Route path="/legacy" element={<LegacyIAPage />} />
       <Route
         path="/login"

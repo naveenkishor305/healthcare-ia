@@ -3,8 +3,8 @@ import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 /**
- * The previous IA research workspace, preserved under /research and
- * mounted here as a standalone tool. Loaded lazily so its canvas
+ * The previous IA research workspace, mounted here as a standalone
+ * tool at /legacy. Loaded lazily so its canvas
  * dependencies never weigh down the main Hospital OS bundle.
  */
 const LegacyApp = lazy(
@@ -14,9 +14,9 @@ const LegacyApp = lazy(
 export function LegacyIAPage() {
   return (
     <div className="legacy-root">
-      <Link to="/login" className="spine-button legacy-back" data-variant="secondary">
+      <Link to="/research" className="spine-button legacy-back" data-variant="secondary">
         <ArrowLeft size={15} aria-hidden="true" />
-        <span>Back to Hospital OS</span>
+        <span>Back to research</span>
       </Link>
       <Suspense
         fallback={

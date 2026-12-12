@@ -23,6 +23,20 @@ npm run build    # typecheck + production build
 npm run lint     # eslint
 ```
 
+## Entry points
+
+| Route | What it is |
+| --- | --- |
+| `/` | Intro — two buttons: **View the research** (`/research`) and **Open demo product** (`/login`) |
+| `/research` | Hospital IA research pack: searchable index of 614 workflow files (164 detailed WF notes + 450 operational workflows), screen registry (117 screens), role registry (68 roles) |
+| `/legacy` | Preserved IA & journey explorer canvas (architecture, journeys, screens, modules, roles) |
+| `/login` | Role-selection sign-in for the demo product |
+| `/app` | Hospital OS demo workspace (requires a selected role) |
+
+The research index (`src/data/research-corpus.ts`) is generated from the
+Hospital IA pack (`H:\ia\repomix-output.xml`); the full registries are
+preserved under `research/hospital-ia-data/`.
+
 ## End-to-end flow
 
 Open app → select role → enter Hospital OS → open Patients → search /
@@ -56,6 +70,9 @@ src/
   layouts/        Application shell (topbar, sidebar, session footer)
   modules/        Feature modules
     auth/           Role-selection login
+    intro/          Public intro page (Research / Demo product buttons)
+    research/       Research pack overview + workflow explorer
+    legacy/         Lazy mount of the preserved IA research workspace
     dashboard/      Overview workspace
     patients/       List · Registration with duplicate detection (WF-28) ·
                     Archive/restore lifecycle · Profile (tabs) · Print summary

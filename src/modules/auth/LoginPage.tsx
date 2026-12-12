@@ -118,6 +118,16 @@ export function LoginPage() {
             <GitBranch size={14} aria-hidden="true" />
             <span>Open previous IA workspace</span>
           </Link>
+          <span aria-hidden="true"> · </span>
+          <Link
+            to="/"
+            className="spine-button"
+            data-variant="tertiary"
+            data-size="sm"
+            title="Back to the Hospital OS intro"
+          >
+            <span>Back to intro</span>
+          </Link>
         </div>
 
         {isAuthenticated ? (
