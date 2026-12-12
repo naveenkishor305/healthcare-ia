@@ -38,6 +38,11 @@ export type Permission =
   | "billing.view"
   | "billing.collect"
   | "billing.claims"
+  | "scheduling.view"
+  | "scheduling.manage"
+  | "emergency.view"
+  | "inpatient.view"
+  | "surgical.view"
   | "system.settings";
 
 export interface RoleDef {
@@ -65,6 +70,10 @@ export const ROLE_DEFS: Record<RoleId, RoleDef> = {
       "clinical.view",
       "pharmacy.view",
       "billing.view",
+      "scheduling.view",
+      "emergency.view",
+      "inpatient.view",
+      "surgical.view",
       "system.settings",
     ],
   },
@@ -84,6 +93,10 @@ export const ROLE_DEFS: Record<RoleId, RoleDef> = {
       "clinical.orderDiagnostics",
       "clinical.prescribe",
       "clinical.acknowledgeCritical",
+      "scheduling.view",
+      "emergency.view",
+      "inpatient.view",
+      "surgical.view",
     ],
   },
   nurse: {
@@ -99,6 +112,10 @@ export const ROLE_DEFS: Record<RoleId, RoleDef> = {
       "clinical.view",
       "clinical.recordVitals",
       "clinical.acknowledgeCritical",
+      "scheduling.view",
+      "emergency.view",
+      "inpatient.view",
+      "surgical.view",
     ],
   },
   receptionist: {
@@ -111,6 +128,8 @@ export const ROLE_DEFS: Record<RoleId, RoleDef> = {
       "patients.view",
       "patients.register",
       "patients.editDemographics",
+      "scheduling.view",
+      "scheduling.manage",
     ],
   },
   "clinical-staff": {
@@ -119,7 +138,14 @@ export const ROLE_DEFS: Record<RoleId, RoleDef> = {
     designation: "Allied Health / Clinical Support",
     description:
       "Clinical support roles with read access to patient records.",
-    permissions: ["patients.view", "clinical.view"],
+    permissions: [
+      "patients.view",
+      "clinical.view",
+      "scheduling.view",
+      "emergency.view",
+      "inpatient.view",
+      "surgical.view",
+    ],
   },
   diagnostics: {
     id: "diagnostics",
@@ -197,6 +223,11 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   "billing.view": "View billing & invoices",
   "billing.collect": "Collect payments",
   "billing.claims": "Manage insurance claims",
+  "scheduling.view": "View appointment book & queues",
+  "scheduling.manage": "Book / reschedule appointments",
+  "emergency.view": "View emergency department",
+  "inpatient.view": "View inpatient wards",
+  "surgical.view": "View surgical & critical care",
   "system.settings": "System administration",
 };
 

@@ -1,14 +1,18 @@
 import {
   Activity,
   ArrowRight,
+  BedDouble,
   BookOpen,
+  CalendarClock,
   ClipboardList,
   ExternalLink,
   FlaskConical,
   Pill,
   Receipt,
+  Scissors,
   Settings,
   ShieldCheck,
+  Siren,
   Stethoscope,
   Users,
 } from "lucide-react";
@@ -77,7 +81,11 @@ const PRINCIPLES = [
 
 const MODULES = [
   { icon: Users, name: "Patients", text: "Registration with duplicate detection, archive/restore lifecycle, profile & print summary." },
-  { icon: Stethoscope, name: "Clinical", text: "Worklist, vitals, orders & results, prescriptions with allergy checking, diagnoses." },
+  { icon: CalendarClock, name: "Scheduling", text: "Appointment book with managed slot holds, walk-in queue tokens and check-in (WF-001–034)." },
+  { icon: Stethoscope, name: "Clinical", text: "Worklist, vitals, orders & results, prescriptions with allergy checking, diagnoses and AI record summary." },
+  { icon: Siren, name: "Emergency", text: "Triage on one acuity scale (ESI/CTAS/Manchester), reassessment timers and trauma-pathway activation." },
+  { icon: BedDouble, name: "Inpatient", text: "Ward bed board, fall-risk context and discharge readiness as an explicit stage tracker." },
+  { icon: Scissors, name: "Surgical & ICU", text: "Theatre list, gated WHO Sign-In/Time-Out/Sign-Out checklist and ICU severity scores." },
   { icon: FlaskConical, name: "Diagnostics", text: "Lab & imaging queue: accept → process → verify results, critical-result acknowledgement." },
   { icon: Pill, name: "Pharmacy", text: "Dispensing queue with allergy-override review and a full audit trail." },
   { icon: Receipt, name: "Billing", text: "Invoices, payments, insurance claims, AR aging, revenue analytics, printable statements." },
@@ -254,8 +262,8 @@ export function IntroPage() {
             <div className="intro-panel">
               <h3 className="intro-panel-title">Demo product</h3>
               <p className="intro-panel-text">
-                The working Hospital OS prototype — six shipped modules on
-                local mock data, each role seeing only its own work.
+                The working Hospital OS prototype — ten shipped workspaces
+                on local mock data, each role seeing only its own work.
               </p>
               <ul className="module-list">
                 {MODULES.map((m) => (

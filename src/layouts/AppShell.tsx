@@ -1,13 +1,19 @@
 import { useState } from "react";
 import {
+  BedDouble,
+  BookOpen,
+  CalendarClock,
   FlaskConical,
+  Home,
   LayoutDashboard,
   LogOut,
   Menu,
   Pill,
   ReceiptText,
   Repeat,
+  Scissors,
   ShieldCheck,
+  Siren,
   Stethoscope,
   Users,
   X,
@@ -24,14 +30,46 @@ interface NavItem {
   end?: boolean;
 }
 
-const NAV_ITEMS: NavItem[] = [
-  { to: "/app", label: "Overview", icon: LayoutDashboard, end: true },
-  { to: "/app/patients", label: "Patients", icon: Users, permission: "patients.view" },
-  { to: "/app/clinical", label: "Clinical", icon: Stethoscope, permission: "clinical.view" },
-  { to: "/app/diagnostics", label: "Diagnostics", icon: FlaskConical, permission: "diagnostics.view" },
-  { to: "/app/pharmacy", label: "Pharmacy", icon: Pill, permission: "pharmacy.view" },
-  { to: "/app/billing", label: "Billing", icon: ReceiptText, permission: "billing.view" },
-  { to: "/app/settings", label: "Administration", icon: ShieldCheck, permission: "system.settings" },
+/**
+ * Navigation grouped by care domain (IA: system → workspace → patient →
+ * task), mirroring the research pack's D01–D06 + governance structure
+ * instead of a flat module list. Groups with no visible items for the
+ * active role are hidden entirely.
+ */
+const NAV_GROUPS: Array<{ label: string; items: NavItem[] }> = [
+  {
+    label: "Care delivery",
+    items: [
+      { to: "/app", label: "Overview", icon: LayoutDashboard, end: true },
+      { to: "/app/patients", label: "Patients", icon: Users, permission: "patients.view" },
+      { to: "/app/scheduling", label: "Scheduling", icon: CalendarClock, permission: "scheduling.view" },
+      { to: "/app/clinical", label: "Clinical", icon: Stethoscope, permission: "clinical.view" },
+    ],
+  },
+  {
+    label: "Urgent, inpatient & surgical",
+    items: [
+      { to: "/app/emergency", label: "Emergency", icon: Siren, permission: "emergency.view" },
+      { to: "/app/inpatient", label: "Inpatient", icon: BedDouble, permission: "inpatient.view" },
+      { to: "/app/surgical", label: "Surgical & ICU", icon: Scissors, permission: "surgical.view" },
+      { to: "/app/diagnostics", label: "Diagnostics", icon: FlaskConical, permission: "diagnostics.view" },
+    ],
+  },
+  {
+    label: "Support & business",
+    items: [
+      { to: "/app/pharmacy", label: "Pharmacy", icon: Pill, permission: "pharmacy.view" },
+      { to: "/app/billing", label: "Billing", icon: ReceiptText, permission: "billing.view" },
+    ],
+  },
+  {
+    label: "Governance",
+    items: [
+      { to: "/app/settings", label: "Administration", icon: ShieldCheck, permission: "system.settings" },
+      { to: "/research", label: "Research pack", icon: BookOpen },
+      { to: "/", label: "Intro & home", icon: Home },
+    ],
+  },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -42,9 +80,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const activeRole: RoleId = role ?? "receptionist";
   const roleDef = ROLE_DEFS[activeRole];
-  const visibleNav = NAV_ITEMS.filter(
-    (item) => !item.permission || hasPermission(activeRole, item.permission),
-  );
+  const visibleGroups = NAV_GROUPS.map((group) => ({
+    ...group,
+    items: group.items.filter(
+      (item) => !item.permission || hasPermission(activeRole, item.permission),
+    ),
+  })).filter((group) => group.items.length > 0);
 
   function handleSignOut() {
     signOut();
@@ -94,18 +135,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className={`app-sidebar${menuOpen ? " max-md:flex! max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:top-[57px] max-md:z-50 max-md:shadow-2xl" : ""}`}
           aria-label="Primary"
         >
-          <p className="app-sidebar-group">Workspace</p>
-          {visibleNav.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className="spine-nav-item"
-              onClick={() => setMenuOpen(false)}
-            >
-              <item.icon size={16} aria-hidden="true" />
-              <span>{item.label}</span>
-            </NavLink>
+          {visibleGroups.map((group) => (
+            <div key={group.label}>
+              <p className="app-sidebar-group">{group.label}</p>
+              {group.items.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className="spine-nav-item"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <item.icon size={16} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
+            </div>
           ))}
 
           <div className="mt-auto pt-6 border-t border-[color:var(--border-subtle)] mt-6">

@@ -26,6 +26,7 @@ import { doctorById } from "../../data/staff";
 import { useSession } from "../../state/SessionContext";
 import { usePatients } from "../../state/PatientsContext";
 import { useClinical } from "../../state/ClinicalContext";
+import { AiRecordSummary } from "./AiRecordSummary";
 import { useToast } from "../../state/ToastContext";
 import {
   ACTIVITY_TONE_MAP,
@@ -198,6 +199,15 @@ export function ClinicalRecordPage() {
           </Alert>
         </div>
       ) : null}
+
+      <div style={{ marginBottom: 16 }}>
+        <AiRecordSummary
+          patient={patient}
+          vitals={patientVitals}
+          orders={patientOrders}
+          diagnoses={patientDiagnoses}
+        />
+      </div>
 
       <div className="app-tabs" role="tablist" aria-label="Clinical record sections">
         {TABS.map((tab) => (

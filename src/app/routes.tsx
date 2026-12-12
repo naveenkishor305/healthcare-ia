@@ -12,6 +12,10 @@ import { ClinicalRecordPage } from "../modules/clinical/ClinicalRecordPage";
 import { DiagnosticsWorklistPage } from "../modules/diagnostics/DiagnosticsWorklistPage";
 import { PharmacyWorklistPage } from "../modules/pharmacy/PharmacyWorklistPage";
 import { BillingWorklistPage } from "../modules/billing/BillingWorklistPage";
+import { SchedulingPage } from "../modules/scheduling/SchedulingPage";
+import { EmergencyPage } from "../modules/emergency/EmergencyPage";
+import { InpatientPage } from "../modules/inpatient/InpatientPage";
+import { SurgicalPage } from "../modules/surgical/SurgicalPage";
 import { LegacyIAPage } from "../modules/legacy/LegacyIAPage";
 import { IntroPage } from "../modules/intro/IntroPage";
 import { ResearchPage } from "../modules/research/ResearchPage";
@@ -59,6 +63,10 @@ export function AppRoutes() {
         <Route path="patients" element={<PatientListPage />} />
         <Route path="patients/register" element={<RegisterPatientPage />} />
         <Route path="patients/:mrn" element={<PatientProfilePage />} />
+        <Route path="scheduling" element={<SchedulingPage />} />
+        <Route path="emergency" element={<EmergencyPage />} />
+        <Route path="inpatient" element={<InpatientPage />} />
+        <Route path="surgical" element={<SurgicalPage />} />
         <Route path="clinical" element={<ClinicalWorklistPage />} />
         <Route path="clinical/:mrn" element={<ClinicalRecordPage />} />
         <Route path="diagnostics" element={<DiagnosticsWorklistPage />} />

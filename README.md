@@ -33,9 +33,16 @@ npm run lint     # eslint
 | `/login` | Role-selection sign-in for the demo product |
 | `/app` | Hospital OS demo workspace (requires a selected role) |
 
-The research index (`src/data/research-corpus.ts`) is generated from the
-Hospital IA pack (`H:\ia\repomix-output.xml`); the full registries are
-preserved under `research/hospital-ia-data/`.
+The research index (`src/data/research-corpus.ts`, 614 workflows with parsed
+detailed-note metadata) and screen catalog (`src/data/screen-registry.ts`,
+all 117 screens) are generated from the Hospital IA pack
+(`H:\ia\repomix-output.xml`); the full registries are preserved under
+`research/hospital-ia-data/`.
+
+AI surfaces are deterministic local drafts with Spine provenance labelling
+(draft badge, source-traced, clinician must verify): the AI shift brief on
+Overview and the AI record summary on each clinical record. No external
+model is called and neither surface diagnoses.
 
 ## End-to-end flow
 
@@ -71,7 +78,11 @@ src/
   modules/        Feature modules
     auth/           Role-selection login
     intro/          Public intro page (Research / Demo product buttons)
-    research/       Research pack overview + workflow explorer
+    research/       Research pack overview + workflow/screen explorers
+    scheduling/     Appointment book, slot holds, walk-in queue tokens (WF-001–034)
+    emergency/      Triage board (ESI/CTAS/Manchester), reassessment timers, pathways
+    inpatient/      Ward bed board, fall risk, discharge stage tracker
+    surgical/       Theatre list + gated WHO safety checklist, ICU severity
     legacy/         Lazy mount of the preserved IA research workspace
     dashboard/      Overview workspace
     patients/       List · Registration with duplicate detection (WF-28) ·

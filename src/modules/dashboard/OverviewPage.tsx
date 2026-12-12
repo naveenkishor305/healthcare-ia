@@ -6,6 +6,8 @@ import { ROLE_DEFS, hasPermission } from "../../data/roles";
 import { doctorById } from "../../data/staff";
 import { useSession } from "../../state/SessionContext";
 import { usePatients } from "../../state/PatientsContext";
+import { useClinical } from "../../state/ClinicalContext";
+import { AiShiftBrief } from "./AiShiftBrief";
 import {
   ACTIVITY_TONE_MAP,
   PATIENT_STATUS_LABELS,
@@ -18,6 +20,7 @@ import {
 export function OverviewPage() {
   const { role } = useSession();
   const { patients: allPatients, loading } = usePatients();
+  const { orders } = useClinical();
   const patients = useMemo(() => allPatients.filter((p) => !p.archived), [allPatients]);
   const roleDef = ROLE_DEFS[role ?? "receptionist"];
 
@@ -37,6 +40,26 @@ export function OverviewPage() {
     )
     .sort((a, b) => a.visit.date.localeCompare(b.visit.date))
     .slice(0, 4);
+
+  const criticalPending = orders.filter(
+    (o) => o.result?.flag === "critical" && !o.result.acknowledgedBy,
+  ).length;
+  const severeAllergyRecords = patients.filter((p) =>
+    p.allergies.some((a) => a.severity === "severe"),
+  ).length;
+
+  const briefLines = [
+    `${inpatients.length} inpatients, ${emergency.length} emergency active and ${outpatient.length} outpatients in the current demo census.`,
+    criticalPending > 0
+      ? `${criticalPending} critical result${criticalPending === 1 ? " is" : "s are"} awaiting acknowledgement — check the Clinical worklist first.`
+      : "No critical results are awaiting acknowledgement right now.",
+    upcomingAppointments.length > 0
+      ? `${upcomingAppointments.length} upcoming appointment${upcomingAppointments.length === 1 ? "" : "s"} in the next schedule shown below.`
+      : "No scheduled appointments in the current demo data.",
+    severeAllergyRecords > 0
+      ? `${severeAllergyRecords} record${severeAllergyRecords === 1 ? "" : "s"} carry a severe allergy — identity and allergy checks stay anchored on every screen.`
+      : "No severe allergies flagged in the current census.",
+  ];
 
   return (
     <div className="app-page">
@@ -59,6 +82,10 @@ export function OverviewPage() {
             <span>Find patient</span>
           </Link>
         </div>
+      </div>
+
+      <div style={{ marginBottom: 16 }}>
+        <AiShiftBrief lines={briefLines} />
       </div>
 
       <section aria-label="Census" style={{ marginBottom: 24 }}>
